@@ -1,0 +1,26 @@
+(version 1)
+
+(rule "Drilled hole clearance"
+    (constraint hole_clearance (min 0.20mm)))
+
+(rule "Through vias outside FSA4480"
+    (condition "A.Type == 'Via' && !A.intersectsCourtyard('U402')")
+    (constraint via_diameter (min 0.35mm))
+    (constraint annular_width (min 0.075mm)))
+
+(rule "USB-C shield slot to other copper"
+    (condition "A.Type == 'Pad' && A.memberOfFootprint('J1') && A.Pad_Type == 'Through-hole' && !(B.Type == 'Pad' && B.memberOfFootprint('J1'))")
+    (constraint hole_clearance (min 0.30mm)))
+
+# Local allowance for J1's rear stakes only. Measured 0.253 mm.
+(rule "Amphenol stake edge"
+    (condition "A.Type == 'Pad' && A.memberOfFootprint('J1') && A.Pad_Type == 'Through-hole'")
+    (constraint edge_clearance (min 0.25mm)))
+
+# U402: five filled end-layer-only lands on 0.40 mm pitch.
+(rule "U402 adjacent filled via lands"
+    (condition "A.Type == 'Via' && B.Type == 'Via' && A.Diameter == 0.30mm && A.intersectsCourtyard('U402') && B.Diameter == 0.30mm && B.intersectsCourtyard('U402')")
+    (constraint hole_clearance (min 0.15mm)))
+(rule "U402 adjacent ball to filled drill"
+    (condition "A.Type == 'Via' && A.Diameter == 0.30mm && A.intersectsCourtyard('U402') && B.Type == 'Pad' && B.memberOfFootprint('U402')")
+    (constraint hole_clearance (min 0.1925mm)))

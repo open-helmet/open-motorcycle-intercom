@@ -1,0 +1,6 @@
+(fp_lib_table
+ (version 7)
+ (lib (name "OH")(type "KiCad")(uri "${KIPRJMOD}/OH.pretty")(options "")(descr ""))
+ (lib (name "Placement")(type "KiCad")(uri "${KIPRJMOD}/../placement/Placement.pretty")(options "")(descr ""))
+ (lib (name "OMI_V1-import-fps")(type "KiCad")(uri "${KIPRJMOD}/../omi/OMI_V1-import-fps.pretty")(options "")(descr ""))
+)
