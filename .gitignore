@@ -1,0 +1,12 @@
+# KiCad
+*.kicad_prl
+*.lck
+*-backups/
+.history/
+_autosave-*
+*-bak
+fp-info-cache
+
+# FreeCAD
+*.FCBak
+*.FCStd1
